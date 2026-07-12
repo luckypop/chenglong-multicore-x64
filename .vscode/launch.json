@@ -1,0 +1,39 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "QEMU Kernel Debug",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/kernel64/kernel.bin",  // 带调试符号的 ELF
+            "miDebuggerServerAddress": "127.0.0.1:1234",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "MIMode": "gdb",
+            "stopAtEntry": true,           // 入口处自动断住
+            "cwd": "${workspaceFolder}",
+            "setupCommands": [
+                {
+                    "description": "设置汇编源码路径",
+                    "text": "-environment-directory ${workspaceFolder}",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "开启 Intel 反汇编格式",
+                    "text": "set disassembly-flavor intel",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "加载内核符号",
+                    "text": "file ${workspaceFolder}/build/kernel64/kernel.bin",
+                    "ignoreFailures": false
+                }
+            ],  
+            "postRemoteConnectCommands": [
+                {   "description": "内核入口下断点", 
+                    "text": "break kernel64_main", 
+                    "ignoreFailures": false 
+                },
+            ]
+        }
+    ]
+}
